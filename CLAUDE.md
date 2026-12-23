@@ -124,3 +124,7 @@ flutter build web --dart-define-from-file=dart_defines/local.json
   + `LineUsagePanel`(노선별 막대, 비율 합은 100% 초과 가능) + 표에 "평균 정거장 / 환승 여정" 열.
   노선 이름·색은 `SubwayLine.all`(하차각 `seoul.json` 과 수동 동기화). 노선 정보 없는 옛 앱 여정은 평균에서 빠진다.
 
+## 작업 마무리
+
+- 작업을 끝냈다고 보고하기 전에 `finish-task` 스킬(`.claude/skills/finish-task/SKILL.md`)의 세 단계를 거친다.
+- 모든 설명은 한국어로 쓴다.
