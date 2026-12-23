@@ -27,9 +27,8 @@ class _HorizontalScrollState extends State<HorizontalScroll> {
   @override
   Widget build(BuildContext context) {
     return ScrollConfiguration(
-      behavior: ScrollConfiguration.of(
-        context,
-      ).copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+      behavior: ScrollConfiguration.of(context)
+          .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
       child: LayoutBuilder(
         builder: (context, box) => Scrollbar(
           controller: _controller,
