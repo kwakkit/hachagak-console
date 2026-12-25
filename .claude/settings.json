@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(flutter analyze:*)",
+      "Bash(flutter test:*)",
+      "Bash(flutter pub get:*)",
+      "Bash(flutter pub add:*)",
+      "Bash(flutter pub outdated:*)",
+      "Bash(flutter pub upgrade:*)",
+      "Bash(flutter gen-l10n:*)",
+      "Bash(flutter doctor:*)",
+      "Bash(flutter devices:*)",
+      "Bash(flutter --version)",
+      "Bash(dart analyze:*)",
+      "Bash(dart format:*)",
+      "Bash(dart fix:*)",
+      "Bash(dart pub:*)",
+      "Bash(dart run:*)",
+      "Bash(dart --version)",
+      "Bash(node --test *)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git stash list:*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(adb devices:*)",
+      "Bash(emulator -list-avds)"
+    ],
+    "deny": [
+      "Read(./android/key.properties)",
+      "Read(./**/*.keystore)",
+      "Read(./**/*.jks)",
+      "Read(./**/google-services.json)",
+      "Read(./**/GoogleService-Info.plist)",
+      "Read(./.env)",
+      "Read(./**/*.env)",
+      "Read(./dart_defines/local.json)",
+      "Read(./dart_defines/seoul.json)",
+      "Read(./.secrets/**)",
+      "Bash(git reset --hard*)",
+      "Bash(git * reset --hard*)",
+      "Bash(git reset * --hard*)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(rm -rf*)",
+      "Bash(rm -fr*)",
+      "Bash(rm -Rf*)",
+      "Bash(rm -r -f*)",
+      "Bash(pg_dump *)",
+      "Bash(supabase db reset*)",
+      "Bash(npx supabase db reset*)"
+    ],
+    "ask": [
+      "Edit(/.github/workflows/**)",
+      "Bash(rm *)",
+      "Bash(find * -delete*)",
+      "Bash(git add -A*)",
+      "Bash(git add --all*)",
+      "Bash(git add -u*)",
+      "Bash(git add .)",
+      "Bash(git add . *)",
+      "Bash(git add -f*)",
+      "Bash(git add * -f*)",
+      "Bash(git commit -a*)",
+      "Bash(git commit --all*)",
+      "Bash(git commit --amend*)",
+      "Bash(git rm *)",
+      "Bash(git push *)",
+      "Bash(git * push *)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .*)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git branch -D *)",
+      "Bash(git branch -d *)",
+      "Bash(git branch --delete*)",
+      "Bash(git stash *)",
+      "Bash(git rebase *)",
+      "Bash(git merge *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh pr review *)",
+      "Bash(gh pr edit *)",
+      "Bash(gh pr close *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue comment *)",
+      "Bash(gh release *)",
+      "Bash(gh workflow run *)",
+      "Bash(gh api *)",
+      "Bash(curl *-X POST*)",
+      "Bash(curl *-d *)",
+      "Bash(curl *--data*)",
+      "Bash(curl *--json*)",
+      "Bash(supabase db push*)",
+      "Bash(supabase db query*)",
+      "Bash(supabase functions deploy*)",
+      "Bash(supabase secrets *)",
+      "Bash(supabase link*)",
+      "Bash(npx supabase *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/block-shell-file-write.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "dart format lib"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/verify-before-stop.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/verify-before-stop.mjs"],
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
