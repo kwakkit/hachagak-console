@@ -63,12 +63,17 @@ flutter run -d chrome --dart-define-from-file=dart_defines/local.json
 git config core.hooksPath .githooks   # 처음 한 번 — push 전 자동 검사 켜기 (Node 필요)
 ```
 
-## 배포 (GitHub Pages)
+## 배포 (Vercel)
 
-| | 주소 | 배포되는 때 | 붙는 DB(저장소 변수) |
+| | 주소 | 배포되는 때 | 붙는 DB |
 |---|---|---|---|
-| 운영 서버 | https://kwakkit.github.io/hachagak-console/ | `main` 에 합칠 때 | `SUPABASE_URL` · `SUPABASE_PUBLISHABLE_KEY` |
-| 개발 서버 | https://kwakkit.github.io/hachagak-console/dev/ | `stage/<작업>-<YY-MM-DD>` 를 push 할 때 | `DEV_SUPABASE_URL` · `DEV_SUPABASE_PUBLISHABLE_KEY` |
+| 운영 서버 | https://hachagak-console.vercel.app | `main` 에 합칠 때 | 운영 (Vercel Production 환경 변수) |
+| 개발 서버 | 브랜치마다 따로 — Vercel 프로젝트의 Deployments 에서 연다 | `stage/<작업>-<YY-MM-DD>` 를 push 할 때 | 개발 (Vercel Preview 환경 변수) |
+
+- 설정은 `vercel.json` 에 있다. Vercel 에는 Flutter 가 없어 `scripts/vercel-build.sh` 가 받아서 검사하고 빌드한다. Flutter 버전을 올리면 이 파일의 `FLUTTER_VERSION` 도 바꾼다.
+- 환경 변수는 `SUPABASE_URL`·`SUPABASE_PUBLISHABLE_KEY` 두 개다. 값을 바꾸면 다시 배포해야 반영된다.
+- `main`·`stage/` push 로 배포되려면 Vercel 프로젝트가 이 GitHub 저장소에 연결돼 있어야 한다.
+- 방문 속도는 Vercel 의 Speed Insights 로 본다.
 
 처음 켜는 순서는 [`docs/release.md`](docs/release.md), 개발 서버를 만드는 순서와 DB·함수 반영은 [`docs/servers.md`](docs/servers.md) 에 있다. DB 마이그레이션은 자동으로 적용되지 않는다.
 

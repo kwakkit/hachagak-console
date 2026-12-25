@@ -58,3 +58,6 @@ dart_defines/dev.json
 # 로컬 전용 비밀값 (Supabase DB 비밀번호 등)
 .secrets/
 supabase/.temp/
+
+# Vercel CLI 연결 정보
+.vercel

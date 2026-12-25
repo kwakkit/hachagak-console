@@ -5,12 +5,13 @@
 | | 운영 | 개발 |
 |---|---|---|
 | Supabase 프로젝트 | `kwakkit` (ref `xsbdwhbrrvmdmpgzjdnm`) | `kwakkit-dev` (ref `fyclbxamwtbfhcplqztk`) |
-| 하차각 콘솔 | https://kwakkit.github.io/hachagak-console/ | https://kwakkit.github.io/hachagak-console/dev/ |
-| 런디캐스트 콘솔 | https://kwakkit.github.io/laundrycast-console/ | https://kwakkit.github.io/laundrycast-console/dev/ |
+| 하차각 콘솔 (Vercel) | https://hachagak-console.vercel.app | `stage/` 브랜치마다 만들어지는 미리보기 주소 |
+| 런디캐스트 콘솔 (Vercel) | https://laundrycast-console.vercel.app | `stage/` 브랜치마다 만들어지는 미리보기 주소 |
 | 콘솔이 배포되는 때 | `main` 에 합칠 때 | `stage/<작업>-<YY-MM-DD>` 브랜치를 push 할 때 |
 | 앱이 붙는 값 | 하차각 `dart_defines/seoul.json`, 런디캐스트 `dart_defines/local.json` | `dart_defines/dev.json` |
 
-- `/dev/` 는 가장 마지막에 커밋된 `stage/` 브랜치를 보여 준다. 개발 쪽이 실패해도 운영은 그대로다.
+- 미리보기 주소는 Vercel 프로젝트의 Deployments 에서 연다. Vercel 에 로그인해야 열릴 수 있다. 개발 쪽이 실패해도 운영은 그대로다.
+- Vercel 프로젝트의 첫 배포는 옵션이 없어도 운영으로 나간다. 새 프로젝트를 만들 때 미리보기를 먼저 올릴 수 없다.
 - 운영 데이터를 개발 서버로 복사하지 않는다. 시험 데이터는 새로 만든다.
 - 무료 플랜 프로젝트는 한동안 쓰지 않으면 멈춘다. 개발 서버가 응답하지 않으면 대시보드에서 다시 켠다.
 
@@ -42,7 +43,7 @@ node scripts/apply-dev-server.mjs
 
 - 앱 2개와 하차각 콘솔: `dart_defines/dev.json` (`example.json` 과 같은 모양)
 - 런디캐스트 콘솔: `.env.development.local` — `npm run dev`·`npm run app:dev` 가 쓴다
-- 콘솔 배포용 값은 두 저장소의 GitHub 변수 `DEV_SUPABASE_URL`·`DEV_SUPABASE_PUBLISHABLE_KEY` 에 있다. Publishable key 만 넣는다.
+- 콘솔 배포용 값은 두 Vercel 프로젝트의 환경 변수에 있다(Production = 운영, Preview = 개발). Publishable key 만 넣는다.
 
 ## 스키마·함수를 바꿀 때
 
