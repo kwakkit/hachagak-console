@@ -1,0 +1,51 @@
+name: Deploy Database Migrations (production)
+
+# Actions 화면에서 직접 실행할 때만 돈다. 하차각과 런디캐스트가 같이 쓰는 운영 DB 다.
+# 기본은 미리보기만 한다. apply 를 켜야 실제로 적용한다.
+# 필요한 비밀값(Settings → Environments → production): SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 미리보기 뒤 실제로 적용한다
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-database
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: xsbdwhbrrvmdmpgzjdnm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Validate secrets
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_ACCESS_TOKEN" || { echo "SUPABASE_ACCESS_TOKEN 이 없다"; exit 1; }
+          test -n "$SUPABASE_DB_PASSWORD" || { echo "SUPABASE_DB_PASSWORD 가 없다"; exit 1; }
+      - run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - run: supabase migration list --linked
+      - name: Preview pending migrations
+        run: supabase db push --dry-run
+      - name: Apply pending migrations
+        if: ${{ inputs.apply }}
+        run: supabase db push --yes
+      - name: Verify nothing is pending
+        if: ${{ inputs.apply }}
+        run: supabase db push --dry-run
