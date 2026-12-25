@@ -8,6 +8,14 @@
       "program": "lib/main.dart",
       "deviceId": "chrome",
       "args": ["--dart-define-from-file=dart_defines/local.json"]
+    },
+    {
+      "name": "하차각 콘솔 — 개발 서버 (Chrome)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "args": ["--dart-define-from-file=dart_defines/dev.json"]
     }
   ]
 }

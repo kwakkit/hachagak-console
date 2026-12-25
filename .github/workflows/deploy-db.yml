@@ -31,21 +31,22 @@ jobs:
       SUPABASE_PROJECT_REF: xsbdwhbrrvmdmpgzjdnm
     steps:
       - uses: actions/checkout@v7
-      - uses: supabase/setup-cli@v1
+      # CLI 3 부터 --remote 가 없으면 로컬 DB 를 대상으로 한다. 아래 명령에서 빼면 운영에 닿지 않고 성공할 수 있다.
+      - uses: supabase/setup-cli@v3
         with:
-          version: latest
+          version: ^3.8.0
       - name: Validate secrets
         run: |
           set -euo pipefail
           test -n "$SUPABASE_ACCESS_TOKEN" || { echo "SUPABASE_ACCESS_TOKEN 이 없다"; exit 1; }
           test -n "$SUPABASE_DB_PASSWORD" || { echo "SUPABASE_DB_PASSWORD 가 없다"; exit 1; }
       - run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
-      - run: supabase migration list --linked
+      - run: supabase migration list --remote
       - name: Preview pending migrations
-        run: supabase db push --dry-run
+        run: supabase db push --dry-run --remote
       - name: Apply pending migrations
         if: ${{ inputs.apply }}
-        run: supabase db push --yes
+        run: supabase db push --yes --remote
       - name: Verify nothing is pending
         if: ${{ inputs.apply }}
-        run: supabase db push --dry-run
+        run: supabase db push --dry-run --remote
