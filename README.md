@@ -63,6 +63,15 @@ flutter run -d chrome --dart-define-from-file=dart_defines/local.json
 git config core.hooksPath .githooks   # 처음 한 번 — push 전 자동 검사 켜기 (Node 필요)
 ```
 
+## 배포 (GitHub Pages)
+
+| | 주소 | 배포되는 때 | 붙는 DB(저장소 변수) |
+|---|---|---|---|
+| 운영 서버 | https://kwakkit.github.io/hachagak-console/ | `main` 에 합칠 때 | `SUPABASE_URL` · `SUPABASE_PUBLISHABLE_KEY` |
+| 개발 서버 | https://kwakkit.github.io/hachagak-console/dev/ | `stage/<작업>-<YY-MM-DD>` 를 push 할 때 | `DEV_SUPABASE_URL` · `DEV_SUPABASE_PUBLISHABLE_KEY` |
+
+처음 켜는 순서는 [`docs/release.md`](docs/release.md), 개발 서버를 만드는 순서와 DB·함수 반영은 [`docs/servers.md`](docs/servers.md) 에 있다. DB 마이그레이션은 자동으로 적용되지 않는다.
+
 ## 푸시 전 확인
 
 규칙 전체는 [`AGENTS.md`](AGENTS.md)에 있다. push 하면 `.githooks/pre-push` 가 1번을 다시 돌려 실패하면 멈춘다.

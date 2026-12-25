@@ -15,4 +15,12 @@
 
 ## 대기 중
 
-없음
+### 개발 서버·운영 서버 나누기
+
+1. 운영 DB: `0019_laundrycast_functions_url.sql` — 운영 동작은 그대로다. 적용 뒤 `select status_code, created from net._http_response order by id desc limit 5;` 로 크론 호출이 계속 200 인지 본다.
+2. 콘솔 운영 배포 켜기 — 순서대로 한다. 켜기 전에는 `deploy.yml` 이 실패한다.
+   1. 관리자 비밀번호를 바꾼다(로그인 화면이 인터넷에 처음 공개된다).
+   2. 저장소 변수 `SUPABASE_URL`·`SUPABASE_PUBLISHABLE_KEY` 에 운영 값을 넣는다.
+   3. Settings → Pages → Source 를 **GitHub Actions** 로, Settings → Environments → github-pages 의 배포 브랜치에 `main` 과 `stage/*` 를 넣는다.
+   4. Actions 에서 Deploy to GitHub Pages 를 다시 돌리고 로그인해 본다.
+3. 개발 서버: [`servers.md`](servers.md) '처음 만들기'.
