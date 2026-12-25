@@ -17,7 +17,7 @@
 | 상태관리   | Riverpod 3 (`flutter_riverpod`, 코드 생성 없음)                                  |
 | 백엔드     | Supabase — Postgres · Auth(이메일/비밀번호) · PostgREST (`supabase_flutter` 2)   |
 | DB·권한    | PostgreSQL SQL 마이그레이션, Row Level Security 정책, `security_invoker` 집계 뷰 |
-| 도구       | Supabase CLI(`supabase db push`), `flutter_lints`, `intl`(한국어 날짜)           |
+| 도구       | Supabase CLI 3(`supabase db push --remote`), `flutter_lints`, `intl`(한국어 날짜) |
 | 폰트       | Orbit · IBM Plex Sans KR(KS X 1001 서브셋) · IBM Plex Mono — OFL 1.1             |
 
 별도 서버 코드는 없다. 콘솔은 브라우저에서 Supabase 에 직접 붙고, 누가 무엇을 읽고 쓸 수 있는지는
@@ -40,9 +40,9 @@
 ## 처음 세팅
 
 1. [supabase.com](https://supabase.com) 에서 프로젝트 생성 (Region: Seoul).
-2. 스키마 적용 — Supabase CLI 로 `supabase link --project-ref <ref>` → `supabase db push`.
+2. 스키마 적용 — Supabase CLI 3 으로 `supabase link --project-ref <ref>` → `supabase db push --remote`.
    (CLI 없이 하려면 SQL Editor 에 [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) 전체를 붙여 실행.)
-   이후 스키마 변경은 새 마이그레이션 파일을 추가하고 `supabase db push`.
+   이후 스키마 변경은 새 마이그레이션 파일을 추가하고 `supabase db push --remote`.
 3. Authentication → Users → **Add user** 로 관리자 계정 생성 (Auto Confirm 체크).
 4. SQL Editor 에서 관리자 등록:
    ```sql

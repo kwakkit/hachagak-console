@@ -13,6 +13,8 @@
 - `/dev/` 는 가장 마지막에 커밋된 `stage/` 브랜치를 보여 준다. 개발 서버 변수가 없으면 `stage/` 배포는 실패로 멈추고 운영은 그대로다.
 - 운영 데이터를 개발 서버로 복사하지 않는다. 시험 데이터는 새로 만든다.
 
+명령은 Supabase CLI 3 기준이다(`supabase --version` 으로 본다. 올리기: `brew upgrade supabase`). CLI 3 은 `--remote` 가 없으면 로컬 DB 를 대상으로 하고, 원격을 바꾸기 전에 물어본다.
+
 ## 처음 만들기 (한 번, 사람이 한다)
 
 1. Supabase 대시보드에서 프로젝트 `kwakkit-dev` 를 만든다(Region: Seoul). 무료 플랜은 활성 프로젝트 수에 제한이 있다.
@@ -23,11 +25,11 @@
    select vault.create_secret('<새로 만든 임의의 긴 값>', 'lc_cron_secret');
    ```
 
-3. 이 저장소에서 스키마를 적용한다. `--db-url` 로 넘기면 운영에 연결된 `supabase link` 가 바뀌지 않는다. 주소는 개발 프로젝트의 Connect → Session pooler 에 있다.
+3. 이 저장소에서 스키마를 적용한다. `--remote=<주소>` 로 넘기면 운영에 연결된 `supabase link` 가 바뀌지 않는다. 주소는 개발 프로젝트의 Connect → Session pooler 에 있다.
 
    ```bash
-   supabase db push --dry-run --db-url '<개발 DB 주소>'
-   supabase db push --db-url '<개발 DB 주소>'
+   supabase db push --dry-run --remote='<개발 DB 주소>'
+   supabase db push --remote='<개발 DB 주소>'
    ```
 
 4. Authentication → Sign In / Providers 에서 **익명 로그인**을 켠다(런디캐스트 앱이 쓴다).
@@ -41,9 +43,9 @@
 6. `../laundrycast` 에서 함수를 배포한다. `CRON_SECRET` 은 2번과 같은 값이다.
 
    ```bash
-   supabase secrets set --project-ref <개발 ref> CRON_SECRET='<2번 값>' KMA_SERVICE_KEY='<키>' AIRKOREA_SERVICE_KEY='<키>'
+   supabase secrets set CRON_SECRET='<2번 값>' KMA_SERVICE_KEY='<키>' AIRKOREA_SERVICE_KEY='<키>' --remote=<개발 ref>
    supabase functions deploy lc-collect-forecast lc-collect-mid lc-collect-dust lc-send-push \
-     --project-ref <개발 ref> --use-api --no-verify-jwt
+     --remote=<개발 ref> --use-api --no-verify-jwt
    ```
 
    기상청·에어코리아 키를 운영과 같이 쓰면 하루 호출 한도도 같이 쓴다. `FCM_SERVICE_ACCOUNT` 는 개발 서버에서 실제 푸시를 시험할 때만 넣는다.
@@ -67,7 +69,7 @@
 
 | | 개발 | 운영 |
 |---|---|---|
-| 마이그레이션 | `supabase db push --db-url '<개발 DB 주소>'` | 이 저장소 `supabase db push`, 또는 Actions 의 Deploy Database Migrations |
-| Edge Function | `supabase functions deploy <이름> --project-ref <개발 ref> --use-api --no-verify-jwt` | `--project-ref xsbdwhbrrvmdmpgzjdnm`, 또는 `laundrycast` Actions 의 Deploy Edge Function |
+| 마이그레이션 | `supabase db push --remote='<개발 DB 주소>'` | 이 저장소 `supabase db push --remote`, 또는 Actions 의 Deploy Database Migrations |
+| Edge Function | `supabase functions deploy <이름> --remote=<개발 ref> --use-api --no-verify-jwt` | 같은 명령에 `--remote=xsbdwhbrrvmdmpgzjdnm`, 또는 `laundrycast` Actions 의 Deploy Edge Function |
 
 운영에 적용할 것과 순서는 [`release.md`](release.md) 에 적는다.
