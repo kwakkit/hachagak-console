@@ -1,0 +1,9 @@
+# 이 파일이 있으면 Vercel CLI 는 .gitignore 를 보지 않는다. 비밀값과 빌드 결과를 여기에도 적는다.
+.env
+.env.*
+.secrets
+dart_defines/local.json
+dart_defines/dev.json
+.dart_tool
+build
+/supabase

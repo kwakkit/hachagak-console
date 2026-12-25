@@ -11,8 +11,9 @@ AI(Claude Code·Codex)와 사람이 같이 따르는 규칙이다. 제품 설명
   - `flutter analyze`
   - `flutter test`
 - 훅·스킬을 바꿨으면 `node --test .claude/hooks/*.test.mjs .githooks/*.test.mjs`
-- **`main` 에 합치면 콘솔이 바로 운영에 배포된다.** `stage/<작업>-<YY-MM-DD>` 를 push 하면 개발 서버(`/dev/`)에 배포된다. 마이그레이션 적용은 따로 한다.
-- GitHub Actions: `deploy.yml`(검사 → 빌드 → GitHub Pages), `web-build.yml`(PR 에서 검사 + 웹 빌드), `deploy-db.yml`(Actions 화면에서 직접 실행할 때만. 기본은 미리보기).
+- **`main` 에 합치면 콘솔이 바로 운영에 배포된다.** Vercel 이 검사 → 빌드 → 배포를 하고 설정은 `vercel.json` 에 있다. `stage/<작업>-<YY-MM-DD>` 를 push 하면 개발 DB 에 붙는 미리보기로 배포된다. 마이그레이션 적용은 따로 한다.
+- `vercel --prod` 는 사용자가 운영 배포를 시켰을 때만 쓴다. Vercel 프로젝트의 첫 배포는 옵션이 없어도 운영으로 나간다.
+- GitHub Actions: `web-build.yml`(PR 에서 검사 + 웹 빌드), `deploy-db.yml`(Actions 화면에서 직접 실행할 때만. 기본은 미리보기).
 - 하차각과 런디캐스트가 같이 쓰는 DB 의 마이그레이션은 이 저장소 `supabase/migrations/` 에만 둔다. 런디캐스트 표를 바꿀 때도 여기에 파일을 더한다.
 
 ## git
