@@ -60,7 +60,33 @@ VS Code: 실행 및 디버그 → **하차각 콘솔 (Chrome)**. 또는
 
 ```bash
 flutter run -d chrome --dart-define-from-file=dart_defines/local.json
+git config core.hooksPath .githooks   # 처음 한 번 — push 전 자동 검사 켜기 (Node 필요)
 ```
+
+## 푸시 전 확인
+
+규칙 전체는 [`AGENTS.md`](AGENTS.md)에 있다. push 하면 `.githooks/pre-push` 가 1번을 다시 돌려 실패하면 멈춘다.
+
+1. 검사 — 내 변경으로 새로 생긴 실패가 0 이어야 한다.
+   ```bash
+   dart format --output=none --set-exit-if-changed lib
+   flutter analyze
+   flutter test
+   ```
+2. 커밋 — `git status` 로 이번 작업 파일만 들어갔는지 본다. 메시지는 `type: 제목`(제목은 한글). 공개 저장소라 비밀값·실제 운영 데이터가 없는지 한 번 더 본다.
+3. 문서 — 문서를 쓰는 곳과 양식은 [`docs/README.md`](docs/README.md)를 따른다. 적용할 마이그레이션은 [`docs/release.md`](docs/release.md)에 순서대로 적는다.
+4. 화면 — 화면을 바꿨으면 실제로 띄워 폰·태블릿·웹 폭, 라이트·다크를 본다. 못 본 조건은 "화면 확인 필요"로 적는다.
+
+> AI 에게 시킬 때 — "푸시 전 프로젝트 규칙, README.md 규칙 준수 확인해"
+
+## PR 처리
+
+1. 작업 브랜치를 push 하고 `main` 으로 PR 을 만든다. PR 하나에는 요청한 변경 하나만 담는다.
+2. 설명에는 무엇을 왜 바꿨는지, 확인한 것, 배포할 때 할 일(없으면 "없음")을 쓴다.
+3. Actions 의 Web Build Check 결과를 보고 실패하면 원인을 고친다.
+4. 머지한 뒤 `docs/release.md` 순서대로 반영하고, 끝난 항목은 지운다.
+
+> AI 에게 시킬 때 — "PR 처리하기"
 
 ## 구조
 

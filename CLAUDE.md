@@ -1,5 +1,7 @@
 # 하차각 콘솔 (hachagak_console)
 
+@AGENTS.md
+
 하차각을 운영하는 관리자 대시보드. Flutter Web + Supabase(Postgres·Auth·RLS).
 서버 코드 없음 — 권한은 전부 RLS. 세팅·실행은 [README.md](README.md).
 
