@@ -23,4 +23,4 @@
    2. 저장소 변수 `SUPABASE_URL`·`SUPABASE_PUBLISHABLE_KEY` 에 운영 값을 넣는다.
    3. Settings → Pages → Source 를 **GitHub Actions** 로, Settings → Environments → github-pages 의 배포 브랜치에 `main` 과 `stage/*` 를 넣는다.
    4. Actions 에서 Deploy to GitHub Pages 를 다시 돌리고 로그인해 본다.
-3. 개발 서버: [`servers.md`](servers.md) '처음 만들기'.
+3. 개발 서버: 프로젝트와 GitHub 변수는 만들었다. [`servers.md`](servers.md) '개발 서버에 반영하기'와 '대시보드에서 할 것'이 남았다.
