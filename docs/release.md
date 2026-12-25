@@ -19,4 +19,8 @@
 
 1. 운영 DB: `0019_laundrycast_functions_url.sql` — 운영 동작은 그대로다. 적용 뒤 `select status_code, created from net._http_response order by id desc limit 5;` 로 크론 호출이 계속 200 인지 본다.
 2. 콘솔 운영 배포: 관리자 비밀번호 변경과 Vercel 저장소 연결은 끝났다(2026-12-25). `main` 에 합쳐 첫 배포가 되면 https://hachagak-console.vercel.app 에서 로그인해 본다.
-3. 개발 서버: 프로젝트와 Vercel 환경 변수는 만들었다. [`servers.md`](servers.md) '개발 서버에 반영하기'와 '대시보드에서 할 것'이 남았다.
+3. 개발 서버: 스키마·함수 반영, 익명 로그인, 관리자 등록은 끝났다(2026-12-25). 날씨 수집과 푸시는 키를 넣어야 돈다([`servers.md`](servers.md)).
+
+### 하차각 대시보드 즉시 집계 고치기
+
+1. DB: `0020_refresh_stats_where.sql` — 개발에 먼저, 그다음 운영에 적용한다. 콘솔 대시보드를 열었을 때 `refresh_daily_stats` 응답이 200 이고, `select max(start_time) from cron.job_run_details where status = 'failed';` 에 새 실패가 없는지 본다.
