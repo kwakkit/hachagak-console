@@ -29,3 +29,7 @@
 
 1. DB: `0021_sueopssok_members.sql` — 새 표와 함수만 더하고 하차각·런디캐스트의 것은 바꾸지 않는다. 개발에 먼저, 그다음 운영에 적용한다. 적용 뒤 `select public.sq_app_policy('web');` 가 값을 돌려주는지 본다.
 2. 로그인 켜기와 웹·앱은 `sueopssok` 저장소의 `docs/release.md` 를 따른다. 수업쏙이 카카오·Google 가입을 받으므로 신규 가입을 끄지 않는다.
+
+### 수업쏙 학부모 링크
+
+1. DB: `0022_sueopssok_parent_link.sql` — 수업쏙 기록 표에 색인 하나와 함수만 더한다. 개발에 먼저, 그다음 운영에 적용한다. 적용 뒤 `select public.sq_parent_view('x');` 가 null 이고 오류가 없는지 본다.
