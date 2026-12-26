@@ -49,8 +49,8 @@
    insert into public.admins (user_id)
    select id from auth.users where email = 'YOUR_EMAIL';
    ```
-5. Authentication → Sign In / Providers 에서 **Allow new users to sign up 끄기**
-   (콘솔은 가입 화면이 없고, 관리자 외 계정이 생길 이유가 없다).
+5. Authentication → Sign In / Providers 의 **Allow new users to sign up 은 켜 둔다**
+   (같은 프로젝트를 쓰는 수업쏙이 카카오·Google 가입을, 런디캐스트가 익명 로그인을 받는다. 콘솔은 관리자 표로 막는다).
 6. Project Settings → API Keys 의 URL·Publishable key 를 `dart_defines/local.json` 에 입력
    (`example.json` 참고, `local.json` 은 git 제외).
 

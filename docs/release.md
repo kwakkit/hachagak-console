@@ -24,3 +24,8 @@
 ### 하차각 대시보드 즉시 집계 고치기
 
 1. DB: `0020_refresh_stats_where.sql` — 개발에 먼저, 그다음 운영에 적용한다. 콘솔 대시보드를 열었을 때 `refresh_daily_stats` 응답이 200 이고, `select max(start_time) from cron.job_run_details where status = 'failed';` 에 새 실패가 없는지 본다.
+
+### 수업쏙 회원과 기록
+
+1. DB: `0021_sueopssok_members.sql` — 새 표와 함수만 더하고 하차각·런디캐스트의 것은 바꾸지 않는다. 개발에 먼저, 그다음 운영에 적용한다. 적용 뒤 `select public.sq_app_policy('web');` 가 값을 돌려주는지 본다.
+2. 로그인 켜기와 웹·앱은 `sueopssok` 저장소의 `docs/release.md` 를 따른다. 수업쏙이 카카오·Google 가입을 받으므로 신규 가입을 끄지 않는다.
