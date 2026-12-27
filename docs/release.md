@@ -29,6 +29,7 @@
 
 1. DB 는 개발·운영에 적용했다. 로그인 켜기와 웹·앱은 `sueopssok` 저장소의 `docs/release.md` 를 따른다. 수업쏙이 카카오·Google 가입을 받으므로 신규 가입을 끄지 않는다.
 
-### 수업쏙 소개 링크와 체험 문의
+### 수업쏙 관리자와 공지·문의
 
-1. DB: `0023_sueopssok_inquiry.sql` — 수업쏙 기록 표의 종류에 문의를 더하고 색인 하나와 함수를 만든다. 개발에 먼저, 그다음 운영에 적용한다. 적용 뒤 anon 이 `sq_intro_view`·`sq_inquire` 만 부를 수 있는지 본다.
+1. DB: `0024_sueopssok_admin.sql` — 관리자·공지·문의 표와 함수를 만들고 `sq_app_policy`·`sq_leave` 를 다시 만든다. 개발에 먼저, 그다음 운영에 적용한다. 적용 뒤 anon 이 새 함수를 부를 수 없는지(`sq_app_policy` 만 된다) 본다.
+2. 관리자 등록은 `sueopssok` 저장소의 `docs/servers.md` 를 따른다.
