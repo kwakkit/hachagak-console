@@ -31,5 +31,9 @@
 
 ### 수업쏙 관리자와 공지·문의
 
-1. DB: `0024_sueopssok_admin.sql` — 관리자·공지·문의 표와 함수를 만들고 `sq_app_policy`·`sq_leave` 를 다시 만든다. 개발에 먼저, 그다음 운영에 적용한다. 적용 뒤 anon 이 새 함수를 부를 수 없는지(`sq_app_policy` 만 된다) 본다.
-2. 관리자 등록은 `sueopssok` 저장소의 `docs/servers.md` 를 따른다.
+1. DB(`0024_sueopssok_admin.sql`)는 개발·운영에 적용했다(2026-12-27). 관리자 등록은 `sueopssok` 저장소의 `docs/servers.md` 를 따른다.
+
+### 수업쏙 오류 감시
+
+1. DB: `0025_sueopssok_errors.sql` — 오류 표와 함수를 만들고 `sq_admin_dashboard` 를 다시 만든다. 예약 작업 `sueopssok-watch`(10분마다)·`sueopssok-nightly`(매일 04:10)가 는다. 개발에 먼저, 그다음 운영에 적용한다.
+2. 적용 뒤 anon 이 부를 수 있는 새 함수가 `sq_report` 하나인지, 10분 뒤 `select * from public.sq_jobs;` 의 `watch` 시각이 바뀌는지 본다.
