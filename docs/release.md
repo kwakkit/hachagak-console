@@ -37,7 +37,11 @@
 
 1. DB(`0026_sueopssok_sends.sql`)와 Edge Function `sq-send` 는 개발·운영에 반영했다(2026-12-28). 열쇠 넣기는 `sueopssok` 저장소의 `docs/servers.md` "푸시와 메일 켜기"를 따른다.
 
+### 수업쏙 카카오 연결 해제
+
+1. DB: `0029_sueopssok_kakao_unlink.sql` — 카카오에서 연결을 끊은 회원을 지우는 함수를 더한다. 개발에 먼저, 그다음 운영에 적용한다.
+2. 적용 뒤 `sq_unlink_kakao` 는 service_role 만, `sq_drop_login` 은 아무도 부를 수 없는지 본다. 열쇠와 웹훅 주소는 `sueopssok` 저장소의 `docs/servers.md` "카카오 연결 해제 받기"를 따른다.
+
 ### 수업쏙 이용권
 
-1. DB: `0028_sueopssok_pass.sql` — 월 이용권의 상태를 두는 표를 만들고, 회원 정보·공지·관리자 함수가 그것을 읽게 한다. 개발에 먼저, 그다음 운영에 적용한다.
-2. 적용 뒤 `sq_passes` 와 `sq_has_pass` 가 anon·authenticated 에게 닫혀 있는지 본다. 결제를 붙이는 순서는 `sueopssok` 저장소의 `docs/release.md` 를 따른다.
+1. DB(`0028_sueopssok_pass.sql`)는 개발·운영에 적용했다(2026-12-28). 결제를 붙이는 순서는 `sueopssok` 저장소의 `docs/release.md` 를 따른다.
