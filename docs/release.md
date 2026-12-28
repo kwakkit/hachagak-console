@@ -35,6 +35,9 @@
 
 ### 수업쏙 푸시·메일
 
-1. DB: `0026_sueopssok_sends.sql` — 보낼 것을 쌓는 표와 함수를 만들고, 문의와 보강 답이 저장될 때 도는 트리거를 `sq_rows` 에 붙인다. 예약 작업 `sueopssok-send`(1분마다)가 는다. 개발에 먼저, 그다음 운영에 적용한다.
-2. Edge Function `sq-send` 는 `sueopssok` 저장소에 있다. 올리는 법과 넣을 값은 그 저장소의 `docs/servers.md` "푸시와 메일 켜기"를 따른다.
-3. 적용 뒤 anon 이 부를 수 있는 새 함수가 `sq_login_help`·`sq_drop_device` 둘인지, 2분 뒤 `select * from public.sq_jobs;` 의 `send` 시각이 바뀌는지 본다.
+1. DB(`0026_sueopssok_sends.sql`)와 Edge Function `sq-send` 는 개발·운영에 반영했다(2026-12-28). 열쇠 넣기는 `sueopssok` 저장소의 `docs/servers.md` "푸시와 메일 켜기"를 따른다.
+
+### 수업쏙 소개 사이트
+
+1. DB: `0027_sueopssok_site.sql` — 소개 사이트의 문의를 받는 표와 함수를 만들고, 대시보드의 새 문의 수와 밤 정리에 더한다. 개발에 먼저, 그다음 운영에 적용한다.
+2. 적용 뒤 anon 이 부를 수 있는 새 함수가 `sq_site_ask` 하나인지 본다.
