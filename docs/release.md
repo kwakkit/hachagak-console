@@ -37,7 +37,7 @@
 
 1. DB(`0026_sueopssok_sends.sql`)와 Edge Function `sq-send` 는 개발·운영에 반영했다(2026-12-28). 열쇠 넣기는 `sueopssok` 저장소의 `docs/servers.md` "푸시와 메일 켜기"를 따른다.
 
-### 수업쏙 소개 사이트
+### 수업쏙 이용권
 
-1. DB: `0027_sueopssok_site.sql` — 소개 사이트의 문의를 받는 표와 함수를 만들고, 대시보드의 새 문의 수와 밤 정리에 더한다. 개발에 먼저, 그다음 운영에 적용한다.
-2. 적용 뒤 anon 이 부를 수 있는 새 함수가 `sq_site_ask` 하나인지 본다.
+1. DB: `0028_sueopssok_pass.sql` — 월 이용권의 상태를 두는 표를 만들고, 회원 정보·공지·관리자 함수가 그것을 읽게 한다. 개발에 먼저, 그다음 운영에 적용한다.
+2. 적용 뒤 `sq_passes` 와 `sq_has_pass` 가 anon·authenticated 에게 닫혀 있는지 본다. 결제를 붙이는 순서는 `sueopssok` 저장소의 `docs/release.md` 를 따른다.
