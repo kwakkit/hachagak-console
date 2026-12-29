@@ -39,8 +39,12 @@
 
 ### 수업쏙 카카오 연결 해제
 
-1. DB: `0029_sueopssok_kakao_unlink.sql` — 카카오에서 연결을 끊은 회원을 지우는 함수를 더한다. 개발에 먼저, 그다음 운영에 적용한다.
-2. 적용 뒤 `sq_unlink_kakao` 는 service_role 만, `sq_drop_login` 은 아무도 부를 수 없는지 본다. 열쇠와 웹훅 주소는 `sueopssok` 저장소의 `docs/servers.md` "카카오 연결 해제 받기"를 따른다.
+1. DB(`0029_sueopssok_kakao_unlink.sql`)는 개발·운영에 적용했고 카카오의 웹훅 시험도 통과했다(2026-12-29).
+
+### 수업쏙 심사용 로그인
+
+1. 운영 Supabase 화면에서 심사용 계정(주소 끝이 `@review.sueopssok.invalid`)을 확인된 상태로 먼저 만든다. 아이디와 비밀번호는 저장소에 적지 않는다.
+2. DB: `0030_sueopssok_review_login.sql` — 만들어 둔 계정을 `sq_review_logins` 에 등록한다. 먼저 "Confirm email" 이 켜져 있는지 본다. 적용 뒤 한 줄만 들어갔는지, 앱에서는 그 표를 읽지 못하는지 본다. 개발에는 적용했다(2026-12-29).
 
 ### 수업쏙 이용권
 
