@@ -37,6 +37,11 @@
 
 1. DB(`0026_sueopssok_sends.sql`)와 Edge Function `sq-send` 는 개발·운영에 반영했다(2026-12-28). 열쇠 넣기는 `sueopssok` 저장소의 `docs/servers.md` "푸시와 메일 켜기"를 따른다.
 
+### 수업쏙 해킹 대비
+
+1. DB `0031_sueopssok_security.sql` 은 수업쏙 웹과 Edge Function `sq-send` 를 먼저 올린 뒤 개발, 운영 순서로 적용한다. 자세한 순서는 `sueopssok` 저장소의 `docs/release.md` 를 따른다.
+2. 로그인 표(`auth.sessions`)를 읽고 지울 권한이 없으면 적용되지 않고 멈춘다. 하차각·런디캐스트의 표와 함수는 바꾸지 않는다.
+
 ### 수업쏙 이용권
 
 1. DB(`0028_sueopssok_pass.sql`)는 개발·운영에 적용했다(2026-12-28). 결제를 붙이는 순서는 `sueopssok` 저장소의 `docs/release.md` 를 따른다.
