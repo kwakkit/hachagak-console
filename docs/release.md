@@ -46,6 +46,10 @@
 
 1. DB `0032_sueopssok_report_block.sql` 은 0031 다음에 개발, 운영 순서로 적용한다. 수업쏙 웹은 그 뒤에 합친다. 자세한 순서는 `sueopssok` 저장소의 `docs/release.md` 를 따른다.
 
+### 수업쏙 버그 고치기
+
+1. DB `0033_sueopssok_bug_sweep.sql` 은 0032 다음에 개발, 운영 순서로 적용한다. 수업쏙 함수 네 개의 내용만 바꾼다. 하차각·런디캐스트의 표와 함수는 바꾸지 않는다. 확인하는 방법은 `sueopssok` 저장소의 `docs/release.md` 에 있다.
+
 ### 수업쏙 이용권
 
 1. DB(`0028_sueopssok_pass.sql`)는 개발·운영에 적용했다(2026-12-28). 결제를 붙이는 순서는 `sueopssok` 저장소의 `docs/release.md` 를 따른다.
