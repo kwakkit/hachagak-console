@@ -49,6 +49,7 @@
 ### 수업쏙 버그 고치기
 
 1. DB `0033_sueopssok_bug_sweep.sql` 은 0032 다음에 개발, 운영 순서로 적용한다. 수업쏙 함수 네 개의 내용만 바꾼다. 하차각·런디캐스트의 표와 함수는 바꾸지 않는다. 확인하는 방법은 `sueopssok` 저장소의 `docs/release.md` 에 있다.
+2. DB `0034_sueopssok_leftovers.sql` 은 0033 다음에 같은 순서로 적용한다. 수업쏙 표 둘(`sq_stopped_logins`, `sq_login_secret`)과 오류 표의 칸 둘을 더하고 함수의 내용을 바꾼다. 다른 서비스의 표와 함수는 바꾸지 않는다.
 
 ### 수업쏙 이용권
 
